@@ -1,0 +1,744 @@
+{
+ "id": null,
+ "revision": 0,
+ "last_node_id": 15,
+ "last_link_id": 12,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    20,
+    50
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "The LoRA will work best with the checkpoint you train on."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 2,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    20,
+    210
+   ],
+   "size": [
+    360,
+    112
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      7
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      5
+     ]
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "DreamShaper_8_pruned.safetensors",
+      "url": "https://huggingface.co/Lykon/DreamShaper/resolve/main/DreamShaper_8_pruned.safetensors",
+      "directory": "checkpoints"
+     }
+    ]
+   },
+   "widgets_values": [
+    "DreamShaper_8_pruned.safetensors"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "MarkdownNote",
+   "pos": [
+    460,
+    50
+   ],
+   "size": [
+    360,
+    192
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "1. Collect **10-20 images** of one style or subject.\n2. Put them in `ComfyUI/input/training_images`.\n3. Restart ComfyUI, then pick the folder below.\n\nOnly use images you have the rights to, and ask people before you train on their faces."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 4,
+   "type": "LoadImageDataSetFromFolder",
+   "pos": [
+    460,
+    292
+   ],
+   "size": [
+    360,
+    68
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImageDataSetFromFolder",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "training_images"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "ImageScale",
+   "pos": [
+    460,
+    410
+   ],
+   "size": [
+    360,
+    146
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2,
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScale",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "lanczos",
+    512,
+    512,
+    "center"
+   ],
+   "title": "Crop to 512 × 512"
+  },
+  {
+   "id": 6,
+   "type": "PreviewImage",
+   "pos": [
+    460,
+    606
+   ],
+   "size": [
+    360,
+    302
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 7,
+   "type": "MarkdownNote",
+   "pos": [
+    900,
+    50
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "This text describes all your images. Start with an invented **trigger word**. You use it later in your prompts."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 8,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    900,
+    210
+   ],
+   "size": [
+    360,
+    172
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "mystyle, portrait photograph"
+   ],
+   "title": "Caption with trigger word"
+  },
+  {
+   "id": 9,
+   "type": "MakeTrainingDataset",
+   "pos": [
+    900,
+    432
+   ],
+   "size": [
+    360,
+    108
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 3
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 4
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 5
+    },
+    {
+     "name": "texts",
+     "type": "STRING",
+     "link": 6,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latents",
+     "type": "LATENT",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MakeTrainingDataset",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 10,
+   "type": "MarkdownNote",
+   "pos": [
+    1340,
+    50
+   ],
+   "size": [
+    360,
+    150
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "**Steps:** test with 10 first. Then use 500-1000.\n\n**Out of memory?** Set `gradient_checkpointing` to on, or lower the rank to 8."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 11,
+   "type": "TrainLoraNode",
+   "pos": [
+    1340,
+    250
+   ],
+   "size": [
+    360,
+    554
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 7
+    },
+    {
+     "name": "latents",
+     "type": "LATENT",
+     "link": 8
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "lora",
+     "type": "LORA_MODEL",
+     "links": [
+      10
+     ]
+    },
+    {
+     "name": "loss_map",
+     "type": "LOSS_MAP",
+     "links": [
+      12
+     ]
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TrainLoraNode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    1,
+    1,
+    500,
+    0.0001,
+    16,
+    "AdamW",
+    "MSE",
+    0,
+    "fixed",
+    "fp32",
+    "fp32",
+    false,
+    "LoRA",
+    true,
+    1,
+    false,
+    "[None]",
+    false,
+    false
+   ]
+  },
+  {
+   "id": 12,
+   "type": "MarkdownNote",
+   "pos": [
+    1780,
+    50
+   ],
+   "size": [
+    360,
+    150
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "The file is saved to `ComfyUI/output/loras`. Move it to `ComfyUI/models/loras` and use it in the next workflow.\n\nThe curve should go down. It is always noisy."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 13,
+   "type": "SaveLoRA",
+   "pos": [
+    1780,
+    250
+   ],
+   "size": [
+    360,
+    116
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "lora",
+     "type": "LORA_MODEL",
+     "link": 10
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": 11
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveLoRA",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "loras/my_lora",
+    ""
+   ]
+  },
+  {
+   "id": 14,
+   "type": "LossGraphNode",
+   "pos": [
+    1780,
+    416
+   ],
+   "size": [
+    360,
+    68
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "loss",
+     "type": "LOSS_MAP",
+     "link": 12
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "LossGraphNode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "loss_graph"
+   ]
+  },
+  {
+   "id": 15,
+   "type": "MarkdownNote",
+   "title": "START HERE",
+   "pos": [
+    -540,
+    50
+   ],
+   "size": [
+    480,
+    405
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "# Train your own LoRA for SD 1.5\n**For: Windows and Mac**\n\n## Start here\n1. Get the models. ComfyUI shows a warning when some are missing: click **View details**, then **Download all**.\n2. Create the folder `ComfyUI/input/training_images` and add your images.\n3. Set steps to 10 for a test run.\n4. Then train with 500 or more steps.\n\n## Models\n**Easiest way:** start the script in the `download-models` folder and type `14`.\n\n- [DreamShaper_8_pruned.safetensors](https://huggingface.co/Lykon/DreamShaper/resolve/main/DreamShaper_8_pruned.safetensors) → `models/checkpoints` (2.13 GB)"
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  }
+ ],
+ "links": [
+  [
+   1,
+   4,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   5,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   5,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   2,
+   2,
+   9,
+   1,
+   "VAE"
+  ],
+  [
+   5,
+   2,
+   1,
+   9,
+   2,
+   "CLIP"
+  ],
+  [
+   6,
+   8,
+   0,
+   9,
+   3,
+   "STRING"
+  ],
+  [
+   7,
+   2,
+   0,
+   11,
+   0,
+   "MODEL"
+  ],
+  [
+   8,
+   9,
+   0,
+   11,
+   1,
+   "LATENT"
+  ],
+  [
+   9,
+   9,
+   1,
+   11,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   10,
+   11,
+   0,
+   13,
+   0,
+   "LORA_MODEL"
+  ],
+  [
+   11,
+   11,
+   2,
+   13,
+   1,
+   "INT"
+  ],
+  [
+   12,
+   11,
+   1,
+   14,
+   0,
+   "LOSS_MAP"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1 · Load models",
+   "bounding": [
+    0,
+    0,
+    400,
+    392
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2 · Your images",
+   "bounding": [
+    440,
+    0,
+    400,
+    978
+   ],
+   "color": "#4a7a4a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3 · Caption",
+   "bounding": [
+    880,
+    0,
+    400,
+    610
+   ],
+   "color": "#8a6d3b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4 · Train",
+   "bounding": [
+    1320,
+    0,
+    400,
+    874
+   ],
+   "color": "#8c4b4b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "5 · Save",
+   "bounding": [
+    1760,
+    0,
+    400,
+    554
+   ],
+   "color": "#6b4b8c",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "0 · Start here",
+   "bounding": [
+    -560,
+    0,
+    520,
+    475
+   ],
+   "color": "#335577",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    60,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}

@@ -1,0 +1,801 @@
+{
+ "id": null,
+ "revision": 0,
+ "last_node_id": 16,
+ "last_link_id": 13,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    20,
+    50
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "The **1.3B** model is the small one, made for 480p. The video model is the same file on Windows and Mac. Only the text encoder differs."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 2,
+   "type": "UNETLoader",
+   "pos": [
+    20,
+    210
+   ],
+   "size": [
+    360,
+    94
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "wan2.1_t2v_1.3B_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "wan2.1_t2v_1.3B_fp16.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "CLIPLoaderGGUF",
+   "pos": [
+    20,
+    354
+   ],
+   "size": [
+    360,
+    94
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoaderGGUF",
+    "cnr_id": "comfyui-gguf",
+    "models": [
+     {
+      "name": "umt5-xxl-encoder-Q4_K_M.gguf",
+      "url": "https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/main/umt5-xxl-encoder-Q4_K_M.gguf",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "umt5-xxl-encoder-Q4_K_M.gguf",
+    "wan"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "VAELoader",
+   "pos": [
+    20,
+    498
+   ],
+   "size": [
+    360,
+    68
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "wan_2.1_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "wan_2.1_vae.safetensors"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "LoraLoader",
+   "pos": [
+    20,
+    616
+   ],
+   "size": [
+    360,
+    142
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      3
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      4,
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoader",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors",
+      "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors",
+      "directory": "loras"
+     }
+    ]
+   },
+   "widgets_values": [
+    "Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors",
+    1.0,
+    1.0
+   ],
+   "title": "CausVid LoRA (4 steps)"
+  },
+  {
+   "id": 6,
+   "type": "ModelSamplingSD3",
+   "pos": [
+    20,
+    808
+   ],
+   "size": [
+    360,
+    68
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingSD3",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    8.0
+   ]
+  },
+  {
+   "id": 7,
+   "type": "MarkdownNote",
+   "pos": [
+    460,
+    50
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "Describe the subject, the movement and the camera."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 8,
+   "type": "CLIPTextEncode",
+   "pos": [
+    460,
+    210
+   ],
+   "size": [
+    360,
+    172
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "a fox moving quickly in a beautiful winter scenery, trees, mountains, daytime, tracking camera"
+   ],
+   "title": "Positive prompt"
+  },
+  {
+   "id": 9,
+   "type": "CLIPTextEncode",
+   "pos": [
+    460,
+    432
+   ],
+   "size": [
+    360,
+    172
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "overexposed, static, blurry details, subtitles, worst quality, low quality, JPEG artifacts, ugly, deformed, extra fingers, badly drawn hands, badly drawn faces, still image, cluttered background, walking backwards"
+   ],
+   "title": "Negative prompt"
+  },
+  {
+   "id": 10,
+   "type": "MarkdownNote",
+   "pos": [
+    900,
+    50
+   ],
+   "size": [
+    360,
+    171
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "- CausVid LoRA on: **4 steps, CFG 1**\n- LoRA off: **20 steps, CFG 6**\n\n**33 frames** at 16 fps are about 2 seconds. Use 81 for 5 seconds. The number must be a multiple of 4, plus 1."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 11,
+   "type": "EmptyHunyuanLatentVideo",
+   "pos": [
+    900,
+    271
+   ],
+   "size": [
+    360,
+    146
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyHunyuanLatentVideo",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    832,
+    480,
+    33,
+    1
+   ]
+  },
+  {
+   "id": 12,
+   "type": "KSampler",
+   "pos": [
+    900,
+    467
+   ],
+   "size": [
+    360,
+    264
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 6
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 7
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 8
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    156680208700286,
+    "randomize",
+    4,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 13,
+   "type": "VAEDecode",
+   "pos": [
+    1340,
+    50
+   ],
+   "size": [
+    360,
+    64
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 10
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 14,
+   "type": "CreateVideo",
+   "pos": [
+    1340,
+    164
+   ],
+   "size": [
+    360,
+    194
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 12
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CreateVideo",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    16.0
+   ]
+  },
+  {
+   "id": 15,
+   "type": "SaveVideo",
+   "pos": [
+    1340,
+    408
+   ],
+   "size": [
+    360,
+    380
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveVideo",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "video/13a_t2v",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 16,
+   "type": "MarkdownNote",
+   "title": "START HERE",
+   "pos": [
+    -540,
+    50
+   ],
+   "size": [
+    480,
+    646
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "# Text to video with Wan 2.1\n**For: Mac · Apple Silicon (GGUF, saves memory)**\n\n## Start here\n1. Get the models. ComfyUI shows a warning when some are missing: click **View details**, then **Download all**. **GGUF files have no download button:** get them with the script in the `download-models` folder, or click their links below and move them to the folder shown.\n2. Press **Run**. Video takes much longer than images.\n3. Change only the movement in the prompt and compare.\n\n## Models\n**Easiest way:** start the script in the `download-models` folder and type `13`.\n\n- [wan2.1_t2v_1.3B_fp16.safetensors](https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors) → `models/diffusion_models` (2.84 GB)\n- [umt5-xxl-encoder-Q4_K_M.gguf](https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/main/umt5-xxl-encoder-Q4_K_M.gguf) → `models/text_encoders` (3.66 GB)\n- [wan_2.1_vae.safetensors](https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors) → `models/vae` (0.25 GB)\n- [Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors](https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors) → `models/loras` (0.09 GB)\n\n## Mac\nInstall the custom node **ComfyUI-GGUF** first (Manager → search \"GGUF\"). fp8 model files do not run on the Mac GPU, whichever M chip you have."
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   5,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   3,
+   0,
+   5,
+   1,
+   "CLIP"
+  ],
+  [
+   3,
+   5,
+   0,
+   6,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   5,
+   1,
+   8,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   5,
+   1,
+   9,
+   0,
+   "CLIP"
+  ],
+  [
+   6,
+   6,
+   0,
+   12,
+   0,
+   "MODEL"
+  ],
+  [
+   7,
+   8,
+   0,
+   12,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   9,
+   0,
+   12,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   11,
+   0,
+   12,
+   3,
+   "LATENT"
+  ],
+  [
+   10,
+   12,
+   0,
+   13,
+   0,
+   "LATENT"
+  ],
+  [
+   11,
+   4,
+   0,
+   13,
+   1,
+   "VAE"
+  ],
+  [
+   12,
+   13,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   13,
+   14,
+   0,
+   15,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1 · Load models",
+   "bounding": [
+    0,
+    0,
+    400,
+    946
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2 · Write the prompt",
+   "bounding": [
+    440,
+    0,
+    400,
+    674
+   ],
+   "color": "#8a6d3b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3 · Generate",
+   "bounding": [
+    880,
+    0,
+    400,
+    801
+   ],
+   "color": "#8c4b4b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4 · Save video",
+   "bounding": [
+    1320,
+    0,
+    400,
+    858
+   ],
+   "color": "#6b4b8c",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "0 · Start here",
+   "bounding": [
+    -560,
+    0,
+    520,
+    716
+   ],
+   "color": "#335577",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    60,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}

@@ -1,0 +1,474 @@
+{
+ "id": null,
+ "revision": 0,
+ "last_node_id": 10,
+ "last_link_id": 7,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    20,
+    50
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "For the demo the image is first reduced to 25 %. Bypass this node (Ctrl/Cmd+B) to upscale the original."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 2,
+   "type": "LoadImage",
+   "pos": [
+    20,
+    210
+   ],
+   "size": [
+    360,
+    350
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "camel.png",
+    "image"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "ImageScaleBy",
+   "pos": [
+    20,
+    610
+   ],
+   "size": [
+    360,
+    94
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3,
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScaleBy",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "area",
+    0.25
+   ]
+  },
+  {
+   "id": 4,
+   "type": "MarkdownNote",
+   "pos": [
+    460,
+    50
+   ],
+   "size": [
+    360,
+    129
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "The model invents plausible detail. It does not recover the real one.\n\nMore models: [openmodeldb.info](https://openmodeldb.info/)"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 5,
+   "type": "UpscaleModelLoader",
+   "pos": [
+    460,
+    229
+   ],
+   "size": [
+    360,
+    68
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "UPSCALE_MODEL",
+     "type": "UPSCALE_MODEL",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UpscaleModelLoader",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "RealESRGAN_x4plus.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Real-ESRGAN_repackaged/resolve/main/RealESRGAN_x4plus.safetensors",
+      "directory": "upscale_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "RealESRGAN_x4plus.safetensors"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "ImageUpscaleWithModel",
+   "pos": [
+    460,
+    347
+   ],
+   "size": [
+    360,
+    64
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "upscale_model",
+     "type": "UPSCALE_MODEL",
+     "link": 2
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      6,
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageUpscaleWithModel",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 7,
+   "type": "ImageScaleBy",
+   "pos": [
+    900,
+    50
+   ],
+   "size": [
+    360,
+    94
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScaleBy",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "nearest-exact",
+    4.0
+   ],
+   "title": "Plain ×4 for comparison"
+  },
+  {
+   "id": 8,
+   "type": "ImageCompare",
+   "pos": [
+    900,
+    194
+   ],
+   "size": [
+    360,
+    324
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 5,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 6,
+     "shape": 7
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "ImageCompare",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [],
+   "title": "Plain ×4 vs. model ×4"
+  },
+  {
+   "id": 9,
+   "type": "SaveImage",
+   "pos": [
+    900,
+    568
+   ],
+   "size": [
+    360,
+    328
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "06_upscaled"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "MarkdownNote",
+   "title": "START HERE",
+   "pos": [
+    -540,
+    50
+   ],
+   "size": [
+    480,
+    588
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "# Upscale an image with a model\n**For: Windows and Mac**\n\n## Start here\n1. Download the small model below.\n2. Load `camel.png` and press **Run**.\n3. Drag the slider in the compare node.\n\n## Input files\n- `camel.png`\n\nThey are in the `input` folder of this lesson. Drag them onto the Load nodes.\n\n## Models\n**Easiest way:** start the script in the `download-models` folder and type `06`.\n\n- [RealESRGAN_x4plus.safetensors](https://huggingface.co/Comfy-Org/Real-ESRGAN_repackaged/resolve/main/RealESRGAN_x4plus.safetensors) → `models/upscale_models` (0.07 GB)\n\n## No compare slider?\nThe **Compare Images** node needs **Nodes 2.0** (ComfyUI menu → Nodes 2.0). Without it, use the saved image."
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   3,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   5,
+   0,
+   6,
+   0,
+   "UPSCALE_MODEL"
+  ],
+  [
+   3,
+   3,
+   0,
+   6,
+   1,
+   "IMAGE"
+  ],
+  [
+   4,
+   3,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   5,
+   7,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   6,
+   6,
+   0,
+   8,
+   1,
+   "IMAGE"
+  ],
+  [
+   7,
+   6,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1 · Load image and shrink it",
+   "bounding": [
+    0,
+    0,
+    400,
+    774
+   ],
+   "color": "#4a7a4a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2 · Upscale ×4",
+   "bounding": [
+    440,
+    0,
+    400,
+    481
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3 · Compare",
+   "bounding": [
+    880,
+    0,
+    400,
+    966
+   ],
+   "color": "#6b4b8c",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "0 · Start here",
+   "bounding": [
+    -560,
+    0,
+    520,
+    658
+   ],
+   "color": "#335577",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    60,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}

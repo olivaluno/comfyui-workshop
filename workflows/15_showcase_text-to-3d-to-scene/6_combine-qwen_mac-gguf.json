@@ -1,0 +1,1189 @@
+{
+ "id": null,
+ "revision": 0,
+ "last_node_id": 22,
+ "last_link_id": 24,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    20,
+    50
+   ],
+   "size": [
+    360,
+    150
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "**GGUF** version. For Macs with 32 GB memory or more.\n\nThe text encoder also needs the `mmproj` file. Without it the model cannot see your image."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 2,
+   "type": "UnetLoaderGGUF",
+   "pos": [
+    20,
+    250
+   ],
+   "size": [
+    360,
+    68
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UnetLoaderGGUF",
+    "cnr_id": "comfyui-gguf",
+    "models": [
+     {
+      "name": "Qwen-Image-Edit-2509-Q4_K_S.gguf",
+      "url": "https://huggingface.co/QuantStack/Qwen-Image-Edit-2509-GGUF/resolve/main/Qwen-Image-Edit-2509-Q4_K_S.gguf",
+      "directory": "unet"
+     }
+    ]
+   },
+   "widgets_values": [
+    "Qwen-Image-Edit-2509-Q4_K_S.gguf"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "CLIPLoaderGGUF",
+   "pos": [
+    20,
+    368
+   ],
+   "size": [
+    360,
+    94
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      4,
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoaderGGUF",
+    "cnr_id": "comfyui-gguf",
+    "models": [
+     {
+      "name": "Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf",
+      "url": "https://huggingface.co/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf",
+    "qwen_image"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "VAELoader",
+   "pos": [
+    20,
+    512
+   ],
+   "size": [
+    360,
+    68
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      5,
+      9,
+      15,
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "qwen_image_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    20,
+    630
+   ],
+   "size": [
+    360,
+    94
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly",
+    "cnr_id": "comfy-core",
+    "models": [
+     {
+      "name": "Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors",
+      "url": "https://huggingface.co/lightx2v/Qwen-Image-Lightning/resolve/main/Qwen-Image-Edit-2509/Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors",
+      "directory": "loras"
+     }
+    ]
+   },
+   "widgets_values": [
+    "Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors",
+    1.0
+   ],
+   "title": "Lightning LoRA (4 steps)"
+  },
+  {
+   "id": 6,
+   "type": "MarkdownNote",
+   "pos": [
+    460,
+    50
+   ],
+   "size": [
+    360,
+    150
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "Rotate the model until you like the view. **The current view is your input image.**\n\nPut `.glb` files in `ComfyUI-Shared/input/3d`, or upload them with the button in the node."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 7,
+   "type": "Load3D",
+   "pos": [
+    460,
+    250
+   ],
+   "size": [
+    360,
+    560
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": null
+    },
+    {
+     "name": "mesh_path",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "name": "normal",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "camera_info",
+     "type": "LOAD3D_CAMERA",
+     "links": null
+    },
+    {
+     "name": "recording_video",
+     "type": "VIDEO",
+     "links": null
+    },
+    {
+     "name": "model_3d",
+     "type": "FILE_3D",
+     "links": null
+    },
+    {
+     "name": "model_3d_info",
+     "type": "LOAD3D_MODEL_INFO",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Load3D",
+    "cnr_id": "comfy-core",
+    "Resource Folder": ""
+   },
+   "widgets_values": [
+    "3d/car.glb",
+    "upload3dmodel",
+    "uploadExtraResources",
+    "clear",
+    "",
+    1024,
+    1024
+   ],
+   "title": "3D model: drag to rotate"
+  },
+  {
+   "id": 8,
+   "type": "LoadImage",
+   "pos": [
+    460,
+    860
+   ],
+   "size": [
+    360,
+    350
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "forest.png",
+    "image"
+   ],
+   "title": "Image 2: background"
+  },
+  {
+   "id": 9,
+   "type": "FluxKontextImageScale",
+   "pos": [
+    460,
+    1260
+   ],
+   "size": [
+    360,
+    42
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      6,
+      10,
+      14,
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxKontextImageScale",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 10,
+   "type": "FluxKontextImageScale",
+   "pos": [
+    460,
+    1352
+   ],
+   "size": [
+    360,
+    42
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      7,
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxKontextImageScale",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 11,
+   "type": "MarkdownNote",
+   "pos": [
+    900,
+    50
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "Say what changes and what stays. You can use up to three images."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 12,
+   "type": "TextEncodeQwenImageEditPlus",
+   "pos": [
+    900,
+    210
+   ],
+   "size": [
+    360,
+    260
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 5,
+     "shape": 7
+    },
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 6,
+     "shape": 7
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 7,
+     "shape": 7
+    },
+    {
+     "name": "image3",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImageEditPlus",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "render the car from image 1 photorealistically with the forest from image 2 as background"
+   ],
+   "title": "Prompt"
+  },
+  {
+   "id": 13,
+   "type": "TextEncodeQwenImageEditPlus",
+   "pos": [
+    900,
+    520
+   ],
+   "size": [
+    360,
+    260
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 8
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 9,
+     "shape": 7
+    },
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 10,
+     "shape": 7
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 11,
+     "shape": 7
+    },
+    {
+     "name": "image3",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImageEditPlus",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "Negative (leave empty)"
+  },
+  {
+   "id": 14,
+   "type": "MarkdownNote",
+   "pos": [
+    1340,
+    50
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "- Lightning LoRA on: **4 steps, CFG 1**\n- LoRA off: **20 steps, CFG 4**, slower and more precise"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 15,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    1340,
+    210
+   ],
+   "size": [
+    360,
+    94
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingAuraFlow",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    3.0,
+    "flow"
+   ]
+  },
+  {
+   "id": 16,
+   "type": "CFGNorm",
+   "pos": [
+    1340,
+    354
+   ],
+   "size": [
+    360,
+    94
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "patched_model",
+     "type": "MODEL",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CFGNorm",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    1.0,
+    false
+   ]
+  },
+  {
+   "id": 17,
+   "type": "VAEEncode",
+   "pos": [
+    1340,
+    498
+   ],
+   "size": [
+    360,
+    64
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 14
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 18,
+   "type": "KSampler",
+   "pos": [
+    1340,
+    612
+   ],
+   "size": [
+    360,
+    264
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 16
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 18
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    156680208700286,
+    "randomize",
+    4,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 19,
+   "type": "VAEDecode",
+   "pos": [
+    1340,
+    926
+   ],
+   "size": [
+    360,
+    64
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 20
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      23,
+      24
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 20,
+   "type": "ImageCompare",
+   "pos": [
+    1780,
+    50
+   ],
+   "size": [
+    360,
+    324
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 22,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 23,
+     "shape": 7
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "ImageCompare",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 21,
+   "type": "SaveImage",
+   "pos": [
+    1780,
+    424
+   ],
+   "size": [
+    360,
+    328
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 24
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "15_6_scene"
+   ]
+  },
+  {
+   "id": 22,
+   "type": "MarkdownNote",
+   "title": "START HERE",
+   "pos": [
+    -540,
+    50
+   ],
+   "size": [
+    480,
+    1013
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "# Step 6: The same with Qwen-Image-Edit\n**For: Mac · Apple Silicon (GGUF, saves memory)**\n\n## Start here\n1. Upload your `.glb` file from step 2.\n2. Load your background from step 4, or `forest.png`.\n3. Run it and compare with step 5.\n\n## Input files\n- `forest.png`\n\nThey are in the `input` folder of this lesson. Drag them onto the Load nodes.\n\n## Models\n**Easiest way:** start the script in the `download-models` folder and type `15`.\n\n- [Qwen-Image-Edit-2509-Q4_K_S.gguf](https://huggingface.co/QuantStack/Qwen-Image-Edit-2509-GGUF/resolve/main/Qwen-Image-Edit-2509-Q4_K_S.gguf) → `models/unet` (12.20 GB)\n- [Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf](https://huggingface.co/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf) → `models/text_encoders` (4.68 GB)\n- [qwen_image_vae.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors) → `models/vae` (0.25 GB)\n- [Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors](https://huggingface.co/lightx2v/Qwen-Image-Lightning/resolve/main/Qwen-Image-Edit-2509/Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors) → `models/loras` (0.85 GB)\n- [Qwen2.5-VL-7B-Instruct-mmproj-BF16.gguf](https://huggingface.co/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/mmproj-BF16.gguf) → `models/text_encoders` (1.35 GB)\n\n**Check the file name after downloading:**\n- `Qwen2.5-VL-7B-Instruct-mmproj-BF16.gguf` arrives as `mmproj-BF16.gguf`. Then rename it to `Qwen2.5-VL-7B-Instruct-mmproj-BF16.gguf`.\n\n\n## Mac\nInstall the custom node **ComfyUI-GGUF** first (Manager → search \"GGUF\"). fp8 model files do not run on the Mac GPU, whichever M chip you have.\n\n## No compare slider?\nThe **Compare Images** node needs **Nodes 2.0** (ComfyUI menu → Nodes 2.0). Without it, use the saved image."
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   5,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   7,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   8,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   3,
+   0,
+   12,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   4,
+   0,
+   12,
+   1,
+   "VAE"
+  ],
+  [
+   6,
+   9,
+   0,
+   12,
+   2,
+   "IMAGE"
+  ],
+  [
+   7,
+   10,
+   0,
+   12,
+   3,
+   "IMAGE"
+  ],
+  [
+   8,
+   3,
+   0,
+   13,
+   0,
+   "CLIP"
+  ],
+  [
+   9,
+   4,
+   0,
+   13,
+   1,
+   "VAE"
+  ],
+  [
+   10,
+   9,
+   0,
+   13,
+   2,
+   "IMAGE"
+  ],
+  [
+   11,
+   10,
+   0,
+   13,
+   3,
+   "IMAGE"
+  ],
+  [
+   12,
+   5,
+   0,
+   15,
+   0,
+   "MODEL"
+  ],
+  [
+   13,
+   15,
+   0,
+   16,
+   0,
+   "MODEL"
+  ],
+  [
+   14,
+   9,
+   0,
+   17,
+   0,
+   "IMAGE"
+  ],
+  [
+   15,
+   4,
+   0,
+   17,
+   1,
+   "VAE"
+  ],
+  [
+   16,
+   16,
+   0,
+   18,
+   0,
+   "MODEL"
+  ],
+  [
+   17,
+   12,
+   0,
+   18,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   13,
+   0,
+   18,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   19,
+   17,
+   0,
+   18,
+   3,
+   "LATENT"
+  ],
+  [
+   20,
+   18,
+   0,
+   19,
+   0,
+   "LATENT"
+  ],
+  [
+   21,
+   4,
+   0,
+   19,
+   1,
+   "VAE"
+  ],
+  [
+   22,
+   9,
+   0,
+   20,
+   0,
+   "IMAGE"
+  ],
+  [
+   23,
+   19,
+   0,
+   20,
+   1,
+   "IMAGE"
+  ],
+  [
+   24,
+   19,
+   0,
+   21,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1 · Load models",
+   "bounding": [
+    0,
+    0,
+    400,
+    794
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2 · Load images",
+   "bounding": [
+    440,
+    0,
+    400,
+    1464
+   ],
+   "color": "#4a7a4a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3 · Describe the change",
+   "bounding": [
+    880,
+    0,
+    400,
+    850
+   ],
+   "color": "#8a6d3b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4 · Generate",
+   "bounding": [
+    1320,
+    0,
+    400,
+    1060
+   ],
+   "color": "#8c4b4b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "5 · Compare and save",
+   "bounding": [
+    1760,
+    0,
+    400,
+    822
+   ],
+   "color": "#6b4b8c",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "0 · Start here",
+   "bounding": [
+    -560,
+    0,
+    520,
+    1083
+   ],
+   "color": "#335577",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    60,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}
