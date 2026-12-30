@@ -7,12 +7,12 @@ Find your **memory** first. On Windows it is the graphics memory (VRAM), on a Ma
 | [Stable Diffusion 1.5](../workflows/01_text-to-image_sd15/) | 2.1 GB | 4 GB | 2.1 GB | 8 GB | yes |
 | [FLUX.2 Klein 4B](../workflows/11_flux2-klein/) | 12.4 GB | 8 GB | 5.4 GB | 16 GB, or 8 GB with Q2_K | yes |
 | [FLUX.2 Klein 9B base](../workflows/11_flux2-klein/) | 18.6 GB | 16 GB | 11.3 GB | 24 GB | no |
-| [FLUX.1 schnell](../workflows/09_flux-schnell/) | 17.2 GB | 12 GB | 10.3 GB | 16 GB | no |
+| [FLUX.1 schnell](../workflows/09_flux-schnell/) | 17.2 GB | 12 GB | 10.3 GB | 16 GB | yes |
 | [FLUX.1 Kontext](../workflows/10_flux-kontext/) | 18.3 GB | 12 GB | 11.0 GB | 24 GB, or 16 GB with Q3/Q2 | yes |
 | [Qwen-Image-Edit 2509](../workflows/12_qwen-image-edit/) | 30.9 GB | 16 GB + 32 GB RAM | 19.3 GB | 32 GB | no |
 | [Wan 2.1 1.3B video](../workflows/13_wan-video/) | 9.9 GB | 8 GB | 6.8 GB | 24 GB | no |
 
-The file sizes are exact. The memory values are **rules of thumb**. "Tested" means: run on an M1 Max with 64 GB, macOS 26.2 and ComfyUI 0.46.3. Not every file of a lesson was run: SD 1.5 was tested with the CyberRealistic checkpoint and without the LoRAs, Klein 4B with files a and c (Q4_K_M) and files a to d (Q2_K).
+The file sizes are exact. The memory values are **rules of thumb**. "Tested" means: run on an M1 Max with 64 GB, macOS 26.2 and ComfyUI 0.46.3. Not every file of a lesson was run: SD 1.5 was tested with the CyberRealistic checkpoint and without the LoRAs, Klein 4B with files a and c (Q4_K_M), files a to d (Q2_K) and files a and b (native).
 
 **Not tested:** Windows, and Macs with M2, M3 or newer chips. All workflows open in ComfyUI without missing nodes (with ComfyUI-GGUF installed), and all download links were checked.
 
@@ -42,6 +42,9 @@ Measured on the M1 Max:
 | Combining two images with Klein 4B (Q2_K) | about 150 seconds |
 | FLUX.2 Klein 4B (Q4_K_M), 1024 × 1024, 4 steps, first run | about 65 seconds |
 | Combining two images with Klein 4B (Q4_K_M) | about 200 seconds |
+| FLUX.2 Klein 4B (native), 1024 × 1024, 4 steps, first run | about 60 seconds |
+| Editing one image with Klein 4B (native) | about 115 seconds |
+| FLUX.1 schnell (Q4_K_S), 1024 × 1024, 4 steps, first run | about 2 minutes |
 | FLUX.1 Kontext (Q4_K_S), two images, 8 steps | about 8 minutes |
 
 ## Why does fp8 not work on a Mac?
